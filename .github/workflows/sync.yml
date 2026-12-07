@@ -1,7 +1,7 @@
 name: YouTube Playlist Sync
 on:
   schedule:
-    - cron: '0 15 * * *' # 毎日 JST 00:00
+    - cron: '15 9 * * 1' # 毎週月曜 JST 18:15 (UTC 09:15)
   workflow_dispatch:     # GitHub画面からの手動実行用
 
 jobs:
