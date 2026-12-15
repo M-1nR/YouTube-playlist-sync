@@ -82,9 +82,10 @@ def add_video_to_playlist(access_token, playlist_id, video_id, max_retries=3):
     return False, "リトライ上限に到達しました"
 
 def get_ep_num(title):
-    match = re.search(r'第\s*(\d+)\s*(旗|回)', title)
-    if match:
-        return int(match.group(1))
+    # タイトル内のすべての「第〇〇旗／回」を抽出し、末尾側（最後）の番号を採用する
+    matches = re.findall(r'第\s*(\d+)\s*(?:旗|回)', title)
+    if matches:
+        return int(matches[-1])
     return 99999
 
 def main():
